@@ -3,33 +3,34 @@ const cors = require("cors");
 require("dotenv").config();
 
 const db = require("./config/db");
+const gameRoutes = require("./routes/gameRoutes");
 
 const app = express();
 
+// Middlewares
 app.use(cors());
 app.use(express.json());
 
+// Ruta principal
 app.get("/", (req, res) => {
     res.json({
         mensaje: "API GameStore funcionando correctamente"
     });
 });
 
-app.get("/games", (req, res) => {
-    const sql = "SELECT * FROM videojuegos";
+// Rutas de videojuegos
+app.use("/games", gameRoutes);
 
-    db.query(sql, (err, results) => {
-        if (err) {
-            console.error(err);
-            return res.status(500).json({
-                error: "Error al obtener los videojuegos"
-            });
-        }
-
-        res.json(results);
-    });
+// Verificar conexión a la base de datos
+db.query("SELECT 1", (err) => {
+    if (err) {
+        console.error("Error al conectar con la base de datos:", err);
+    } else {
+        console.log("Base de datos conectada correctamente.");
+    }
 });
 
+// Iniciar servidor
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
