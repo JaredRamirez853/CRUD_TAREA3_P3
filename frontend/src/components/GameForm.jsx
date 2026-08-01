@@ -123,7 +123,7 @@ function GameForm({ loadGames, editingGame, setEditingGame }) {
                     />
 
                     <button className="btn btn-primary w-100">
-                        {editingGame ? "Actualizar" : "Guardar"}
+                        {editingGame ? "Actualizar" : "Guardar juego"}
                     </button>
 
                 </form>
